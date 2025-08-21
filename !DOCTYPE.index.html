@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST PARA SABER SI ERES APTA PARA SER MI NOVIA</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4e4e4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+        }
+        h1 {
+            color: #d6336c;
+            font-size: 1.8em;
+        }
+        .question {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #ff6f91;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            background-color: #ff4d73;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 79, 115, 0.5);
+        }
+        #feedback {
+            color: #d6336c;
+            margin-top: 10px;
+        }
+        .final-screen {
+            background: linear-gradient(135deg, #ff6f91, #d6336c);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            animation: fadeIn 1s ease-in;
+        }
+        .final-screen h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        .final-screen button {
+            background-color: #ffffff;
+            color: #d6336c;
+            font-weight: bold;
+            padding: 15px 30px;
+            margin: 10px;
+        }
+        .final-screen button:hover {
+            background-color: #ffe4e9;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+            transform: scale(1.15);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <h1>TEST PARA SABER SI ERES APTA PARA SER MI NOVIA</h1>
+        <div id="question" class="question"></div>
+        <div id="options"></div>
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Si discutimos por lo que sea, ¿vas rápido a contárselo a tus amig@s?",
+                options: ["Sí", "No"],
+                correct: "No"
+            },
+            {
+                question: "Si acabas aprobando las oposiciones, ¿dónde te gustaría vivir?",
+                options: ["Valladolid", "Cádiz", "Donde tú estés mi amor precioso"],
+                correct: "Donde tú estés mi amor precioso"
+            },
+            {
+                question: "Si juega algún día un Valladolid-Sevilla, ¿a quién apoyarías?",
+                options: ["Valladolid", "Sevilla", "A los dos"],
+                correct: "Sevilla"
+            },
+            {
+                question: "¿Cómo llamarías a los aficionados del Betis?",
+                options: ["Criaturitas", "Bastardos", "Cerdos", "Todas son correctas"],
+                correct: "Todas son correctas"
+            },
+            {
+                question: "Tortilla, ¿con o sin cebolla?",
+                options: ["Con", "Sin"],
+                correct: "Con"
+            },
+            {
+                question: "¿Qué afirmaciones de todas me encantaría que dijeras?",
+                options: ["Aprenderé a hablar bien", "Te daré siempre la razón", "Te pediré siempre perdón"],
+                correct: ["Aprenderé a hablar bien", "Te daré siempre la razón", "Te pediré siempre perdón"]
+            },
+            {
+                question: "¿Cómo me tiene que llamar tu madre?",
+                options: ["Alex", "Ale"],
+                correct: "Ale"
+            },
+            {
+                question: "¿Cuál de estas afirmaciones es la más correcta?",
+                options: ["Eres el más guapo", "Eres el más listo", "Eres el que mejor hace tartas de queso"],
+                correct: "Eres el que mejor hace tartas de queso"
+            },
+            {
+                question: "¿Harías un trío conmigo y alguna otra MUJER?",
+                options: ["Sí", "No"],
+                correct: "Sí"
+            },
+            {
+                question: "¿Cuánto es 7 - 2 × 0 + 5 × 4?",
+                options: ["20", "-13", "27"],
+                correct: "-13"
+            },
+            {
+                question: "[Nombre], desde aquel día en que reímos juntos sin parar [describe un momento especial], supe que quiero compartir cada momento contigo. ¿Quieres ser mi novia y hacer esta aventura oficial?",
+                options: ["Sí", "Por supuesto que sí", "Obvio que sí"],
+                correct: ["Sí", "Por supuesto que sí", "Obvio que sí"],
+                isFinal: true
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            const container = document.getElementById("container");
+            const questionDiv = document.getElementById("question");
+            const optionsDiv = document.getElementById("options");
+            const feedback = document.getElementById("feedback");
+
+            if (q.isFinal) {
+                container.classList.add("final-screen");
+                questionDiv.style.color = "white";
+                questionDiv.style.fontSize = "1.4em";
+                questionDiv.style.lineHeight = "1.5";
+            } else {
+                container.classList.remove("final-screen");
+                questionDiv.style.color = "black";
+                questionDiv.style.fontSize = "1.2em";
+            }
+
+            questionDiv.innerText = q.question;
+            optionsDiv.innerHTML = "";
+            q.options.forEach(option => {
+                const button = document.createElement("button");
+                button.innerText = option;
+                button.onclick = () => checkAnswer(option);
+                optionsDiv.appendChild(button);
+            });
+            feedback.innerText = "";
+        }
+
+        function checkAnswer(answer) {
+            const q = questions[currentQuestion];
+            const feedback = document.getElementById("feedback");
+            if (Array.isArray(q.correct) ? q.correct.includes(answer) : q.correct === answer) {
+                if (currentQuestion < questions.length - 1) {
+                    feedback.innerText = "¡Correcto! Vamos con la siguiente...";
+                    setTimeout(() => {
+                        currentQuestion++;
+                        showQuestion();
+                    }, 1000);
+                } else {
+                    feedback.innerHTML = "¡[Nombre], eres mi novia oficial! 💖<br>Ahora, firma el contrato y que nuestra aventura comience. ¡Te quiero!";
+                    confetti({
+                        particleCount: 150,
+                        spread: 80,
+                        origin: { y: 0.6 },
+                        colors: ['#ff6f91', '#d6336c', '#ffffff']
+                    });
+                }
+            } else {
+                feedback.innerText = "¡Uy, no! Inténtalo otra vez, que tú puedes. 😜";
+            }
+        }
+
+        showQuestion();
+    </script>
+</body>
+</html>
